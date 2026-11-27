@@ -6,4 +6,5 @@
 *.gpj
 /src/japanese_dictionary_old/
 *.jar
+*.code-workspace
 
