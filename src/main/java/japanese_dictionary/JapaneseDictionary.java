@@ -23,7 +23,7 @@ public class JapaneseDictionary extends Application {
             primaryStage.setTitle("Japanese Dictionary");
             primaryStage.setScene(scene);
             
-            primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/app-icon.png")));
+            primaryStage.getIcons().add(new Image(getClass().getResourceAsStream("/app-icon2.png")));
             
             primaryStage.show();
             
