@@ -7,9 +7,8 @@ package japanese_dictionary;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import static javafx.application.Application.launch;
+import japanese_dictionary.ui.DictionaryUI;
 import javafx.stage.Stage;
-import ui.DictionaryUI;
 import javafx.scene.image.Image;
 
 public class JapaneseDictionary extends Application {

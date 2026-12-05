@@ -1,4 +1,4 @@
-package ui;
+package japanese_dictionary.ui;
 
 import japanese_dictionary.db.DataBaseManager;
 import javafx.geometry.*;
