@@ -119,18 +119,19 @@ public class DataBaseManager {
         return resultWord;
     }
 
-    public void bookmarked(int bm,String kanji){
+    public void bookmarked(int isBookmarked,String kanji){
         String sqlQuery3 = "UPDATE kanji_list SET is_bookmarked = ? WHERE kanji = ?;";
         
         try(PreparedStatement pst3 = con.prepareStatement(sqlQuery3);) {
 
-            pst3.setString(1, String.valueOf(bm));
+            pst3.setString(1, String.valueOf(isBookmarked));
             pst3.setString(2, kanji);
             
             pst3.executeUpdate();
             
         }
         catch (SQLException e) {
+            System.out.println("Error Updating DB !!! ");
             e.printStackTrace();
         }
         
@@ -138,35 +139,36 @@ public class DataBaseManager {
     
     public List<KanjiList> bookmarks() {
         
-        List<KanjiList> bmkList = new ArrayList<>();
+        List<KanjiList> bookmarkList = new ArrayList<>();
         
         String sqlQuery4 = "SELECT * FROM kanji_list WHERE is_bookmarked = 1;";
         
         try(PreparedStatement pst4 = con.prepareStatement(sqlQuery4);) {
             
-            ResultSet bmks = pst4.executeQuery();
+            ResultSet bookMarks = pst4.executeQuery();
             
-            while(bmks.next()) {
-                KanjiList BookmarksList;
+            while(bookMarks.next()) {
+                KanjiList BookMarked;
                 
-                BookmarksList = new KanjiList(bmks.getString("kanji"),
-                                               bmks.getString("onyomi"),
-                                              bmks.getString("kunyomi"),
-                                              bmks.getString("meaning"),
-                                              bmks.getInt("strokes"));
+                BookMarked = new KanjiList(bookMarks.getString("kanji"),
+                                               bookMarks.getString("onyomi"),
+                                              bookMarks.getString("kunyomi"),
+                                              bookMarks.getString("meaning"),
+                                              bookMarks.getInt("strokes"));
                                
-                bmkList.add(BookmarksList);
+                bookmarkList.add(BookMarked);
             }
             
         }
         catch (SQLException e) {
+            System.out.println("Error While Getting Bookmarks !!! ");
             e.printStackTrace();
         }
         
-        return bmkList;
+        return bookmarkList;
     }
     
-    public boolean bmkBtn(String k) {
+    public boolean bookmarkBtn(String k) {
         
         String sqlQuery5 = "SELECT * FROM kanji_list WHERE kanji = ?;";
         

@@ -86,9 +86,9 @@ public class DictionaryUI {
         bookmarksMenu.getChildren().addAll(addKanji, showAll, bookmarksButton, theme_switch);
         bookmarksMenu.setAlignment(Pos.CENTER);
 
-        Label kanjiList = new Label("男");
+        Label kanjiList = new Label();
         kanjiList.setFont(Font.font(JP_BOLD.getName(), 50));
-        Label meaningList = new Label("Male");
+        Label meaningList = new Label();
         meaningList.setFont(Font.font(JP_MEDIUM.getName(), 20));
 
         list.setAlignment(Pos.CENTER);
@@ -99,17 +99,17 @@ public class DictionaryUI {
 
         welcome.getChildren().addAll(homeScreen, bookmarksMenu);
 
-        TextField s = new TextField();
+        TextField search = new TextField();
 
         details.setAlignment(Pos.BOTTOM_LEFT);
 
-        searchBar.getChildren().addAll(home, s, searchButton);
+        searchBar.getChildren().addAll(home, search, searchButton);
 
-        Label k = new Label("");
-        k.setFont(new Font(100));
+        Label kanjiChar = new Label("");
+        kanjiChar.setFont(new Font(100));
 
         // Headers
-        Label meaningLabel = new Label("Tree / Wood");
+        Label meaningLabel = new Label();
         set_font(meaningLabel, JP_MEDIUM, 18);
 
         Label onyomiLabel = new Label("Onyomi: ");
@@ -122,13 +122,13 @@ public class DictionaryUI {
         set_font(strokesLabel, JP_BOLD, 15);
 
         //Meanings Column result
-        Label onyomi = new Label("Text");
+        Label onyomi = new Label();
         set_font(onyomi, JP_MEDIUM, 15);
 
-        Label kunyomi = new Label("Text");
+        Label kunyomi = new Label();
         set_font(kunyomi, JP_MEDIUM, 15);
 
-        Label strokes = new Label("Text");
+        Label strokes = new Label();
         set_font(strokes, JP_MEDIUM, 15);
 
         ListView<KanjiList> wordList = new ListView<>();
@@ -138,12 +138,12 @@ public class DictionaryUI {
         searchButton.setDefaultButton(true);
 
         searchButton.setOnAction(event -> {
-            searchKanjiBar(s, wordList, dbManager, root, homeScreen);
+            searchKanjiBar(search, wordList, dbManager, root, homeScreen);
             homeShow(true, home);
         });
 
         isBookmarked.setOnAction((event) -> {
-            bookmarkedKanji(k, isBookmarked, dbManager);
+            bookmarkedKanji(kanjiChar, isBookmarked, dbManager);
         });
 
         bookmarksButton.setOnAction((event) -> {
@@ -153,7 +153,7 @@ public class DictionaryUI {
 
         home.setOnAction((event) -> {
             homeScreen.setText("Search for a Kanji to Begin !");
-            homeButton(s, homeScreen, root, welcome);
+            homeButton(search, homeScreen, root, welcome);
             homeShow(false, home);
         });
 
@@ -169,9 +169,9 @@ public class DictionaryUI {
         });
 
         delkanji.setOnAction((event) -> {
-            String kanjiDel = k.getText();
+            String kanjiDel = kanjiChar.getText();
             dbManager.deleteKanji(kanjiDel);
-            homeButton(s, homeScreen, root, welcome);
+            homeButton(search, homeScreen, root, welcome);
 
         });
 
@@ -182,7 +182,7 @@ public class DictionaryUI {
 
         wordList.getSelectionModel().selectedItemProperty().
                 addListener((observe, oldval, newval) -> {
-                    listenerListView(newval, dbManager, k, onyomi, kunyomi, meaningLabel, strokes, isBookmarked, root, kanji);
+                    listenerListView(newval, dbManager, kanjiChar, onyomi, kunyomi, meaningLabel, strokes, isBookmarked, root, kanji);
                 });
 
         wordList.setCellFactory((param) -> CellFactory());
@@ -196,9 +196,9 @@ public class DictionaryUI {
         details.add(isBookmarked, 5, 4);
         details.add(delkanji, 20, 4);
 
-        HBox.setHgrow(s, Priority.ALWAYS);
+        HBox.setHgrow(search, Priority.ALWAYS);
 
-        kanji.getChildren().addAll(k, meaningLabel, details);
+        kanji.getChildren().addAll(kanjiChar, meaningLabel, details);
         kanji.setAlignment(Pos.TOP_CENTER);
 
         return root;
@@ -216,7 +216,7 @@ public class DictionaryUI {
             mean.setText(detail.getMeaning());
             sto.setText(String.valueOf(detail.getStrokes()));
 
-            if (dbManager.bmkBtn(kanjiS)) {
+            if (dbManager.bookmarkBtn(kanjiS)) {
                 bookmarked.setText(" ★ ");
             }
             else {
@@ -368,11 +368,13 @@ public class DictionaryUI {
         if (theme.isDarkMode()) {
             theme_switch.setText("☀️");
             prefs.putBoolean("darkMode", false);
+            System.out.println("Switched to Light Mode !");
             return new CupertinoLight();
         }
 
         theme_switch.setText("🌙");
         prefs.putBoolean("darkMode", true);
+        System.out.println("Switched to Dark Mode !");
         return new Dracula();
     }
 
