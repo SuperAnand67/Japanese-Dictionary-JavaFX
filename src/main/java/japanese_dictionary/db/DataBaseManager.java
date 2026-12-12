@@ -168,13 +168,13 @@ public class DataBaseManager {
         return bookmarkList;
     }
     
-    public boolean bookmarkBtn(String k) {
+    public boolean bookmarkBtn(String kanji) {
         
         String sqlQuery5 = "SELECT * FROM kanji_list WHERE kanji = ?;";
         
         try(PreparedStatement pst5 = con.prepareStatement(sqlQuery5);) {
             
-            pst5.setString(1, k);
+            pst5.setString(1, kanji);
             
             ResultSet Btn = pst5.executeQuery();
             
@@ -230,12 +230,13 @@ public class DataBaseManager {
             System.out.println(kanji +" Added Successfully");
         }
         catch (SQLException e) {
+            System.out.println("Error Adding New Kanji !!! ");
             e.printStackTrace();
         }
     }
     
     public void deleteKanji(String kanji) {
-        String sqlQuery7 = "DELETE FROM kanji_list  WHERE kanji = ?;";
+        String sqlQuery7 = "DELETE FROM kanji_list WHERE kanji = ?;";
         
         try(PreparedStatement pst8 = con.prepareStatement(sqlQuery7);) {
             
@@ -247,6 +248,7 @@ public class DataBaseManager {
             
         }
         catch (SQLException ex) {
+            System.out.println("Error While Deleting a Kanji !!! ");
             ex.printStackTrace();
         }
     }
