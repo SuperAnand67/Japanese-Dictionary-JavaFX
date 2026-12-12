@@ -333,10 +333,10 @@ public class DictionaryUI {
         }
     }
 
-    private static void searchKanjiBar(TextField s, ListView<KanjiList> wordList,
-            DataBaseManager dbManager, BorderPane root, Label wel) {
+    private static void searchKanjiBar(TextField query, ListView<KanjiList> wordList,
+            DataBaseManager dbManager, BorderPane root, Label info) {
 
-        String word = s.getText();
+        String word = query.getText();
 
         if (!word.isEmpty()) {
             System.out.println("User is Searching : " + word);
@@ -349,8 +349,8 @@ public class DictionaryUI {
 
             if (wordList.getItems().isEmpty()) {
                 System.out.println("Not in our Dictionary !!!!");
-                root.setCenter(wel);
-                wel.setText("Not in our Dictionary !!!!");
+                root.setCenter(info);
+                info.setText("Not in our Dictionary !!!!");
             }
 
             else {
@@ -359,8 +359,8 @@ public class DictionaryUI {
         }
         else {
             System.out.println("Please Enter a word to search!");
-            root.setCenter(wel);
-            wel.setText("Please Enter a word to search!");
+            root.setCenter(info);
+            info.setText("Please Enter a word to search!");
         }
     }
 
