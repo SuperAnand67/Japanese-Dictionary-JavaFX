@@ -14,9 +14,10 @@ Designed for Japanese learners who want fast Kanji lookup, personal vocabulary t
 
 ## ✨ Features
 
-- 🔍 **Kanji Lookup** — Quickly search and view Kanji information
+- 🔍 **Kanji Lookup** — Search by Kanji character, English meaning, or stroke count and view detailed information
 - 🇬🇧 **English Meaning Search** — Find Kanji using English meanings
-- ⭐ **Bookmarks** — Save Kanji for later study
+- ⭐ **Bookmarks** — Save and revisit Kanji for later study
+- ➕ **Kanji Management** — Add custom Kanji entries and delete entries from the local dictionary
 - 🈶 **Kanji Information** — View Onyomi, Kunyomi, meanings, stroke count, and related information
 - 🌙 **Dark & Light Themes** — Switch between themes based on your preference
 - 💾 **Persistent Local Data** — Bookmarks and user data are stored locally
@@ -112,15 +113,25 @@ The UI is separated from database operations, allowing the application logic and
 
 ```text
 src/
-├── model/
-├── controller/
-├── database/
-├── ui/
-├── utils/
-└── resources/
+└── main/
+    ├── java/
+    │   └── japanese_dictionary/
+    │       ├── JapaneseDictionary.java
+    │       ├── db/
+    │       │   └── DataBaseManager.java
+    │       ├── model/
+    │       │   └── KanjiList.java
+    │       └── ui/
+    │           ├── DictionaryUI.java
+    │           └── PopupUI.java
+    └── resources/
+        ├── fonts/
+        ├── themes/
+        └── japanese_dictionary/
+            └── kanjiDict.db
 ```
 
-The project is organized around the MVC architecture with dedicated components for models, controllers, database operations, UI components, utilities, and application resources.
+The code is separated into application entry point, data model, database operations, and JavaFX UI components. The interface and persistence responsibilities are kept in separate packages; the current source layout does not use a dedicated controller package.
 
 ---
 
